@@ -913,7 +913,7 @@ div[style*="grid-template-columns"] > *{min-width:0}
 
       <h2 style="margin-top:34px">Watch</h2>
       <div class="vids">
-        <div class="vid" data-kind="vimeo" data-id="1021545822" data-title="Menopause: ask the experts"><button class="vplay" type="button" aria-label="Play video: Menopause: ask the experts"><span class="vbtn"></span><span class="vtext"><span class="vt">Menopause: ask the experts</span><span class="vs">Jean Hailes for Women's Health</span></span></button></div>
+        <div class="vid" data-kind="vimeo" data-id="1021545822" data-open-out="1" data-title="Menopause: ask the experts"><button class="vplay" type="button" aria-label="Watch on Vimeo (opens in a new tab): Menopause: ask the experts"><span class="vbtn"></span><span class="vtext"><span class="vt">Menopause: ask the experts</span><span class="vs">Jean Hailes for Women's Health &middot; tap to watch on Vimeo</span></span></button></div>
       </div>
       <p class="small vref">Video: Jean Hailes for Women's Health, <i>Menopause: ask the experts</i>, Vimeo.</p>
 
@@ -2336,6 +2336,9 @@ div[style*="grid-template-columns"] > *{min-width:0}
         if(!v.querySelector(".vnote")){ var n=document.createElement("div"); n.className="vnote"; n.textContent="This video plays inside the EMA app once it's published on your website or in the app stores. This preview can't play videos from other sites."; v.appendChild(n); }
         return;
       }
+      // Some owners only allow their video to play on their own site:
+      // open those on Vimeo instead of showing a "Sorry" message.
+      if(v.dataset.openOut){ window.open("https://vimeo.com/"+encodeURIComponent(v.dataset.id),"_blank","noopener"); return; }
       stopVideos(v);
       var id=v.dataset.id, src=v.dataset.kind==="vimeo"
         ?"https://player.vimeo.com/video/"+encodeURIComponent(id)+"?dnt=1&autoplay=1&title=0&byline=0"
